@@ -2,20 +2,32 @@
 
 An interactive web dashboard for analyzing stock market data, built with Python and Streamlit.
 
+🔗 **Live App:** [stock-data-viz.streamlit.app](https://stock-data-viz.streamlit.app)
+
 ---
 
-## 🚀 Features
+## 📌 Overview
 
-**Single Ticker Mode**
-- Historical closing price chart
-- Moving average trend lines (MA20 & MA50)
-- Daily returns bar chart (green/red)
-- 20-day rolling volatility
-- Linear price forecasting (user-defined horizon)
+This dashboard allows users to explore and analyze historical stock data for 7 major tickers. It supports both single-stock deep analysis and multi-stock comparison, with an optional price forecasting feature powered by linear regression.
 
-**Multi Ticker Mode**
-- Side-by-side price comparison
-- Correlation heatmap of daily returns
+---
+
+## ✨ Features
+
+### Single Ticker Mode
+| Feature | Description |
+|---|---|
+| 📈 Price Over Time | Historical closing price chart |
+| 📉 Trend Direction | MA20 & MA50 moving average overlays |
+| 📊 Daily Returns | Green/red bar chart of daily % gains and losses |
+| 🌊 Rolling Volatility | 20-day rolling standard deviation of returns |
+| 🔮 Price Forecast | Linear trend projection over a user-defined horizon |
+
+### Multi Ticker Mode
+| Feature | Description |
+|---|---|
+| 📈 Price Comparison | Side-by-side closing price chart for selected tickers |
+| 🤝 Correlation Heatmap | Correlation matrix of daily returns across tickers |
 
 ---
 
@@ -23,15 +35,15 @@ An interactive web dashboard for analyzing stock market data, built with Python 
 
 | Tool | Purpose |
 |---|---|
-| Streamlit | Web app framework |
-| Plotly | Interactive charts |
-| yFinance | Live stock data |
-| Pandas | Data processing |
-| NumPy | Forecasting (linear regression) |
+| [Streamlit](https://streamlit.io) | Web app framework |
+| [Plotly](https://plotly.com) | Interactive charts |
+| [yFinance](https://pypi.org/project/yfinance/) | Live stock data from Yahoo Finance |
+| [Pandas](https://pandas.pydata.org) | Data processing and time-series handling |
+| [NumPy](https://numpy.org) | Linear regression for price forecasting |
 
 ---
 
-## ▶️ How to Run
+## ▶️ Run Locally
 
 **1. Clone the repository**
 ```bash
@@ -49,7 +61,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app will open at `http://localhost:8501`
+App opens at `http://localhost:8501`
 
 ---
 
@@ -58,12 +70,12 @@ The app will open at `http://localhost:8501`
 ```
 stock-dashboard/
 │
-├── app.py                  # Main app entry point
-├── requirements.txt        # Dependencies
+├── app.py                  # Main app - UI, sidebar, layout
+├── requirements.txt        # Python dependencies
 │
 └── modules/
-    ├── data_loader.py      # Fetches data from yFinance
-    ├── preprocess.py       # Computes moving averages
+    ├── data_loader.py      # Fetches historical data via yFinance
+    ├── preprocess.py       # Computes MA20 & MA50
     ├── charts.py           # All Plotly visualizations
     ├── forecasting.py      # Linear regression forecast
     └── utils.py            # Helper functions
@@ -73,10 +85,10 @@ stock-dashboard/
 
 ## 📈 Supported Tickers
 
-`AAPL` `MSFT` `AMZN` `GOOGL` `TSLA` `META` `NFLX`
+`AAPL` &nbsp; `MSFT` &nbsp; `AMZN` &nbsp; `GOOGL` &nbsp; `TSLA` &nbsp; `META` &nbsp; `NFLX`
 
 ---
 
 ## ⚠️ Disclaimer
 
-Price forecasts are based on a simple linear trend model and are intended for educational purposes only. This is not financial advice.
+Price forecasts are based on a simple linear trend model for educational purposes only. This is **not financial advice**.
